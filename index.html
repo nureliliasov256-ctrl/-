@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Владимир & Света | Свадебное приглашение</title>
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Владимир & Света | Свадебное приглашение">
+<meta property="og:description" content="Приглашаем вас на нашу свадьбу! 26 августа 2026 года.">
+<meta property="og:image" content="https://YOUR-SITE.netlify.app/images/preview.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<main class="invitation">
+
+<section class="cover">
+    <div class="cover-grid">
+        <div class="date">
+            <span>26</span>
+            <span>08</span>
+            <span>26</span>
+            <i aria-hidden="true"></i>
+        </div>
+
+        <div class="main-photo">
+            <img src="images/couple-cover.jpg" alt="Арнас и Кадича">
+        </div>
+    </div>
+
+    <div class="names">
+        <span>Владимир</span>
+        <b>&</b>
+        <span>Света</span>
+    </div>
+
+    <p class="subtitle">СВАДЕБНОЕ ПРИГЛАШЕНИЕ</p>
+    <a href="#welcome" class="scroll">ЛИСТАЙТЕ ВНИЗ ↓</a>
+</section>
+
+<section class="welcome" id="welcome">
+    <p class="small-title">ДОРОГИЕ РОДНЫЕ И БЛИЗКИЕ</p>
+
+    <h1>Мы женимся!</h1>
+
+    <p class="description">
+        С огромной радостью приглашаем вас
+        разделить с нами один из самых важных
+        и счастливых дней нашей жизни.
+    </p>
+
+    <div class="ornament">❧</div>
+
+    <p class="script">С любовью,</p>
+    <h2>Арнас & Кадича</h2>
+
+    <div class="calendar">
+        <small>СРЕДА</small>
+        <strong>26</strong>
+        <small>АВГУСТА 2026</small>
+    </div>
+</section>
+
+<audio id="weddingMusic" autoplay loop preload="auto" playsinline>
+    <source src="music1/music.mp3.m4a" type="audio/mp4">
+</audio>
+
+<section class="second-photo photo-story">
+    <img src="images/couple-walk.jpg" alt="Арнас и Кадича гуляют вместе" width="382" height="510">
+    <div class="photo-spacer" aria-hidden="true"></div>
+</section>
+
+<section class="third-photo photo-story">
+    <div class="photo-monogram" aria-hidden="true"><span>A</span><span>K</span></div>
+    <img src="images/couple-moment.jpg" alt="Арнас и Кадича вместе" width="382" height="513">
+</section>
+
+<section class="location">
+    <p class="small-title">МЫ БУДЕМ ЖДАТЬ ВАС</p>
+    <h1>Место встречи</h1>
+
+    <p class="description">
+        Ресторан «Название ресторана»<br>
+        Ваш город, адрес
+    </p>
+
+    <a class="map-link"
+       href="https://maps.google.com/?q=Bishkek"
+       target="_blank">
+       ПОСМОТРЕТЬ НА КАРТЕ ↗
+    </a>
+</section>
+
+<section class="program">
+    <p class="small-title">ПЛАН НАШЕГО ДНЯ</p>
+    <h1>Программа</h1>
+
+    <div class="event"><b>16:00</b> Сбор гостей</div>
+    <div class="event"><b>17:00</b> Начало торжества</div>
+    <div class="event"><b>18:00</b> Праздничный ужин</div>
+    <div class="event"><b>23:00</b> Завершение вечера</div>
+</section>
+
+<section class="dress">
+    <p class="small-title">НАША ЦВЕТОВАЯ ГАММА</p>
+    <h1>Дресс-код</h1>
+
+    <p class="description">
+        Будем рады, если вы поддержите
+        нашу цветовую гамму.
+    </p>
+
+    <div class="colors">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+</section>
+
+<section class="rsvp">
+    <p class="small-title">ПОЖАЛУЙСТА, ДАЙТЕ НАМ ЗНАТЬ</p>
+    <h1>Вы будете с нами?</h1>
+
+    <p class="description">
+        Подтвердите своё присутствие.
+    </p>
+
+    <form id="rsvp-form">
+        <input id="guest-name"
+               type="text"
+               placeholder="Ваше имя"
+               required>
+
+        <select id="attendance">
+            <option>Да, с удовольствием!</option>
+            <option>К сожалению, не смогу</option>
+        </select>
+
+        <button type="submit">ОТПРАВИТЬ ОТВЕТ</button>
+    </form>
+</section>
+
+<footer>
+    <p class="script">До встречи!</p>
+    <h2>Арнас & Кадича</h2>
+    <small>26 · 08 · 2026</small>
+</footer>
+
+</main>
+
+<script src="script.js"></script>
+<script>
+(() => {
+  const audio = document.getElementById("weddingMusic");
+  if (!audio) return;
+
+  audio.volume = 0.5;
+
+  const playMusic = async () => {
+    try {
+      await audio.play();
+      ["pointerdown", "keydown", "wheel", "touchstart", "click"].forEach(ev =>
+        document.removeEventListener(ev, startOnInteraction)
+      );
+    } catch (_) {}
+  };
+
+  const startOnInteraction = () => {
+    playMusic();
+  };
+
+  ["pointerdown", "keydown", "wheel", "touchstart", "click"].forEach(ev =>
+    document.addEventListener(ev, startOnInteraction, { passive: true })
+  );
+
+  playMusic();
+})();
+</script>
+</body>
+</html>
